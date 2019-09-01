@@ -4,7 +4,7 @@
 	-소스 하나 또는 묶음을 하나의 버전으로 간주하여 관리
 	-프로젝트 어떤 부분도 겹쳐쓰지 않게 프로젝트 변경을 관리
 	-파일/폴더를 추가/수정/삭제하여 사람이 직접 묶음을 버전으로 관리
--> ex. 최종.ai, ㄹㅇ최종.ai, 이거진짜최종.ai, 하이게진짜.ai … 이렇게 여러버전을 저장할 필요 없이, 저장하면 이전 file 위에 overwrite하거나 여러 version으로 나누어 저장함
+	- -> ex. 최종.ai, ㄹㅇ최종.ai, 이거진짜최종.ai, 하이게진짜.ai … 이렇게 여러버전을 저장할 필요 없이, 저장하면 이전 file 위에 overwrite하거나 여러 version으로 나누어 저장함
 - ✔️**분산저장소**
 	- 개발 협업을 위해 사용
 		-같은 모듈을 개발하더라도 소스를 서로 공유하면서 개발
@@ -18,13 +18,13 @@
    
   
      
-    
+    ---
 # 2. 깃의 동작 원리
-https://wayhome25.github.io/assets/post-img/git/git.png
-[image:7698838E-9BD1-4E10-A243-58EF274156E9-17397-000023DBAA741A54/git+concept.png]
+![](https://wayhome25.github.io/assets/post-img/git/git.png)
+
 
     
-### git은 4가지 객체로 구성된다. 
+ ## git은 4가지 객체로 구성된다. 
 : blob, tree, commit, tag
 1. **blob** : 파일의 내용을 담음
 2. **tree** : 디렉토리의 파일명/내용에 해당되는 블락의 정보
