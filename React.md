@@ -34,7 +34,7 @@ React
 ### 3.1 props
 * props는 특정 컴포넌트의 속성을 지정할 때 사용 
 * props는 특정 컴포넌트를 불러와 사용하는 부모 컴포넌트(Component)에서 설정할 수 있음
-```javascript=
+```js
 import React, { Component } from 'react';
 import MyComponent from "./MyComponent";
 
@@ -51,7 +51,7 @@ class App extends Component {
 export default App;
 ```
 
-```javascript=
+```js
     import React, { Component } from 'react';
 
     class MyComponent extends React.Component
@@ -71,7 +71,7 @@ export default App;
  - MyComponent에서는 해당 props를 읽기 전용으로만 사용가능
 
 ### 3.2 state
-~~~javascript=
+```js
 import React, { Component } from 'react';
 
 class Counter extends React.Component {
@@ -104,7 +104,7 @@ class Counter extends React.Component {
 }
 
 export default Counter;
-~~~
+```
 * 주체가 되는 컴포넌트(Component)에서 직접 값을 변경하고 읽을 수 있는 state
 
 * 클래스 컴포넌트에서 사용 가능
