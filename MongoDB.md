@@ -121,4 +121,5 @@ WriteResult({ "nRemoved" : 1 })
  ```
 > document 제거하다가 실수하지 않으려면, `find()`를 늘 먼저 해서 **확인**하는 습관!!
 
-> index?!
+***
+# Index
