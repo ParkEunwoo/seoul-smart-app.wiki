@@ -82,3 +82,34 @@ books
 ```
 ## 3-1. Document 추가 : _`db.COLLECTION_NAME.insert(document)`_
 - _`insert()`_ 메소드(명령어) 사용하기 전, 데이터를 추가 할 db 먼저 선택해줘야함
+- 배열 형식을 이용해서 여러 document들 동시에 추가 가능
+```javascript
+//한 개의 document를 book이라는 collection에 추가
+> db.books.insert({"name": "NodeJS Guide", "author": "Velopert"})
+WriteResult({ "nInserted" : 1 })
+```
+```javascript
+//두 개의 document를 book이라는 collection에 추가
+> db.books.insert([
+... {"name": "Book1", "author": "Velopert"},
+... {"name": "Book2", "author": "Velopert"}
+... ]);
+```
+- _`db.COLLECTION_NAME.find()`_ : collection의 document들 리스트 확인
+
+## 3-2. Document 제거 : _`db.COLLECTION_NAME.remove(criteria, justOne)`_
+- remove()는 두가지 매개변수ㅇ
+- _criteria_ : 삭제할 데이터의 기준 값. (document 타입)
+- _justOne_ : 선택적 매개변수. 이 값이 true면 1개의 document만 제거. 이 매개변수 생략시 기본값은 false로서, criteria에 해당되는 모든 다큐먼트 제거! (boolean 타입)
+
+```javascript
+//book이라는 collection에서 "name"이 "Book1"인 document 제거
+> db.books.find({"name": "Book1"})
+{ "_id" : ObjectId("56c097f94d6b67aafdeb88ac"), "name" : "Book1", "author" : "Velopert" }
+> db.books.remove({"name": "Book1"})
+WriteResult({ "nRemoved" : 1 })
+> db.books.find()
+{ "_id" : ObjectId("56c08f3a4d6b67aafdeb88a3"), "name" : "MongoDB Guide", "author" : "Velopert" }
+{ "_id" : ObjectId("56c08f474d6b67aafdeb88a4"), "name" : "NodeJS Guide", "author" : "Velopert" }
+{ "_id" : ObjectId("56c097f94d6b67aafdeb88ad"), "name" : "Book2", "author" : "Velopert" }
+ ```
