@@ -54,6 +54,7 @@ switched to db mongodb_tutorial
 //db 선택
 > use mongodb_tutorial
 switched to db mongodb_tutorial
+
 //db 제거
 > db.dropDatabase();
 { "dropped" : "mongodb_tutorial", "ok" : 1 }
@@ -70,12 +71,15 @@ switched to db mongodb_tutorial
 // 'test'라는 db의 'people'이라는 collection 제거
 > use test
 switched to db test
+
 > show collections
 articles
 books
 people
+
 > db.people.drop()
 true
+
 > show collections
 articles
 books
@@ -106,8 +110,10 @@ WriteResult({ "nInserted" : 1 })
 //book이라는 collection에서 "name"이 "Book1"인 document 제거
 > db.books.find({"name": "Book1"})
 { "_id" : ObjectId("56c097f94d6b67aafdeb88ac"), "name" : "Book1", "author" : "Velopert" }
+
 > db.books.remove({"name": "Book1"})
 WriteResult({ "nRemoved" : 1 })
+
 > db.books.find()
 { "_id" : ObjectId("56c08f3a4d6b67aafdeb88a3"), "name" : "MongoDB Guide", "author" : "Velopert" }
 { "_id" : ObjectId("56c08f474d6b67aafdeb88a4"), "name" : "NodeJS Guide", "author" : "Velopert" }
