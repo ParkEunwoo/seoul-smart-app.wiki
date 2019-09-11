@@ -123,3 +123,4 @@ WriteResult({ "nRemoved" : 1 })
 
 ***
 # Index
+- "_id" 는 직접 작성하는 key가 아님. document를 작성하고 저장하면 자동으로 생성됨
