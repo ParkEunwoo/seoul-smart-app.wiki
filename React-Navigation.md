@@ -1,0 +1,109 @@
+# 리액트 네비게이션
+
+## 스택 네이게이터 만들기
+### 1. createStackNavigator 함수
+ - 리액트 컴포넌트를 반환
+ 
+### 2. createAppContainer 함수
+ - createAppContainer로 만들어진 리액트 컴포넌트를 파라미터로 받아서 이 컴포넌트를 반환
+
+
+**<예시>**
+```js
+import React from 'react';
+import { View, Text } from 'react-native';
+import { createAppContainer } from 'react-navigation';
+import { createStackNavigator } from 'react-navigation-stack';
+
+class HomeScreen extends React.Component {
+  render() {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <Text>Home Screen</Text>
+      </View>
+    );
+  }
+}
+
+class DetailsScreen extends React.Component {
+  render() {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <Text>Details Screen</Text>
+      </View>
+    );
+  }
+}
+
+const AppNavigator = createStackNavigator(
+  {
+    Home: HomeScreen, /*Homescreen 컴포넌트를 네비게이터에 등록*/
+    Details: DetailsScreen, /*DetailsScreen 컴포넌트를 네비게이터에 등록*/
+  },
+  {
+    initialRouteName: 'Home',
+  }
+);
+/*
+Home과 Details이라는 2개의 route가 생성되었다.
+Home route(key)는 HomeScreen 컴포넌트(value)에 해당하고, Details route(key) 는 DetailsScreen(value)에 해당*/
+
+const AppContainer = createAppContainer(AppNavigator);
+
+export default class App extends React.Component {
+  render() {
+    return <AppContainer />;
+  }
+}
+```
+---
+## 페이지(Screen) 간 이동
+ - **navigate** 함수 : 이 screen으로 이동하라
+ 
+ **<예시>**
+ ```js
+    import React from 'react';
+    import { Button, View, Text } from 'react-native';
+    import { createStackNavigator, createAppContainer } from 'react-navigation';
+
+    class HomeScreen extends React.Component {
+      render() {
+        return (
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+            <Text>Home Screen</Text>
+            <Button
+              title="Go to Details"
+              onPress={() => this.props.navigation.navigate('Details')} 
+            />
+          </View>
+        );
+      }
+    }
+```
+     
+   1. this.props.navigation : stack 내비게이터의 모든 screen 컴포넌트로 전달됨
+   2. navigate('Details') : 'Detail' route로 이동
+
+ 
+ 
+ - ***push*** 함수
+
+ **<예시>**
+ ``` js
+ <Button
+      title="Go to Details... again"
+      onPress={() => this.props.navigation.push('Details')}
+ />
+```
+   1. navigate 함수는 부른 route가 새로운 것(stack에 없을 때)일 때만 stack에 route를 추가함 
+   2. push 함수는 상관없이 계속 route를 추가할 수 있음
+   예를 들어서, 현재 화면에서 파라미터로 값을 받아서 세부적인 다른 화면을 추가하고 싶을 경우, (위의 예시에는 추가할 값이 없습니다) navigate를 사용하면 stack에 이미 있는 화면이므로 추가되지 않습니다. 그럴 때는 push!
+   
+ - **goBack** 함수
+   1. 뒤로가기 버튼은 헤더 바에 자동적으로 보여지지만 직접 핸들링하고 싶다면
+   `this.props.navigation.push('Route 이름')`
+   라고 설정하면 됨.
+   2. 처음 화면(메인 화면)으로 돌아가려면 navigate 함수를 사용하거나 `     `  `this.props.navigation.popToTop()`
+   을 사용 -> stack에서 처음 화면으로 돌아가게 해줌
+  
+아직 많이 못써서.. 계속 추가하겠습니다ㅜㅜ
