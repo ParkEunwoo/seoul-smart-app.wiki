@@ -48,11 +48,12 @@ const AppNavigator = createStackNavigator(
 Home과 Details이라는 2개의 route가 생성되었다.
 Home route(key)는 HomeScreen 컴포넌트(value)에 해당하고, Details route(key) 는 DetailsScreen(value)에 해당*/
 
-const AppContainer = createAppContainer(AppNavigator);
+const AppContainer = createAppContainer(AppNavigator); 
+/*네비게이터를 사용하기 위해서는 createAppContainer로 반환해야 한다*/
 
 export default class App extends React.Component {
   render() {
-    return <AppContainer />;
+    return <AppContainer />; /*AppContainer 컴포넌트를 반환한다*/
   }
 }
 ```
