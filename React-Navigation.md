@@ -1,5 +1,28 @@
 # 리액트 네비게이션
+## 설치
+1. `expo init` 으로 만든 폴더로 들어간다.
+2. 터미널에서
+`expo install react-native-gesture-handler react-native-reanimated`
+   명령어를 통해 react-navigation을 설치합니다.
 
+3. react-navigation은 tab navigation을 기본적으로 스크린 하단에 만들도록 되어있습니다. 저희는 와이어프레임처럼 탭을 상단에 만들기 위해 추가로  더 설치할 것이 있습니다.
+4. 터미널 창에서 `yarn add react-navigation-tabs` 명령어로 설치해주세요.
+5. 다음으로 터미널창에서 `yarn add react-navigation-reanimated` 명령어로 설치해주세요.
+
+```js
+//Navigation>MainTabNavigator.js
+import React from 'react';
+import { Platform } from 'react-native';
+import { createStackNavigator } from 'react-navigation';
+import { createMaterialTopTabNavigator } from 'react-navigation-tabs'; //이 부분을 추가!!
+...//중간 생략
+
+const tabNavigator = createMaterialTopTabNavigator ({ //이 부분을 변경!!
+  HomeStack,
+  LinksStack,
+  SettingsStack,
+});
+```
 ## 스택 네이게이터 만들기
 ### 1. createStackNavigator 함수
  - 리액트 컴포넌트를 반환
