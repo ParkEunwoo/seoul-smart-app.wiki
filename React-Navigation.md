@@ -7,23 +7,185 @@
 
 3. react-navigation은 tab navigation을 기본적으로 스크린 하단에 만들도록 되어있습니다. 저희는 와이어프레임처럼 탭을 상단에 만들기 위해 추가로  더 설치할 것이 있습니다.
 4. 터미널 창에서 `yarn add react-navigation-tabs` 명령어로 설치해주세요.
-5. 다음으로 터미널창에서 `yarn add react-native-reanimated` 명령어로 설치해주세요.
+5. 다음으로 터미널창에서 `yarn add react-navigation-reanimated` 명령어로 설치해주세요.
+
+---
+
+## 폴더 살펴보기
+1. App.js 파일
+2. components : screen을 구성하는 컴포넌트들이 있는 폴더
+3. screens : 앱에서 보여지는 화면들이 있는 폴더 (메인, 장소, 활동..)
+4. navigation : 화면들을 네비게이션으로 등록하는 부분
+
+---
+## (예시) Tab Bar 만들기
+### 1. 화면 만들기
+- 저희는 기본 화면으로 3가지 화면이 있기 때문에 tab bar에도 3가지가 있어야 합니다.(메인,장소,활동)
+- 화면은 screens 폴더에 만들면 됩니다. 
+- MainScreen.js , PlaceScreen.js, ActivityProgramScreen.js 파일을 만들어 주세요.
+
+***MainScreen.js***
 
 ```js
-//Navigation>MainTabNavigator.js
 import React from 'react';
-import { Platform } from 'react-native';
-import { createStackNavigator } from 'react-navigation';
-import { createMaterialTopTabNavigator } from 'react-navigation-tabs'; //이 부분을 추가!!
-...//중간 생략
+import { StyleSheet, Text, View } from 'react-native';
 
-const tabNavigator = createMaterialTopTabNavigator ({ //이 부분을 변경!!
-  HomeStack,
-  LinksStack,
-  SettingsStack,
-});
+export default function MainScreen() {
+    return (
+        <View style={styles.container}>
+            <Text>It's Main!</Text>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+}) 
 ```
-## 스택 네이게이터 만들기
+***PlaceScreen.js***
+```js
+...//Main과 동일
+export default function PlaceScreen() {
+    return (
+        <View style={styles.container}>
+            <Text>It's Place!</Text>
+        </View>
+    );
+}
+... //Main과 동일
+```
+
+***ActivityProgram***
+```js
+//같은 방식으로
+export default function ActivityProgramScreen() {
+    return (
+        <View style={styles.container}>
+            <Text>It's Activity and Program!</Text>
+        </View>
+    );
+}
+```
+
+### 2. 화면을 네비게이터에 등록하기
+- navigation 폴더에 tab navigation 을 만들기 위해 MainTabNavigator.js 파일을 만들어 주세요.
+- react-navigation은 사용할 화면을 네비게이터에 등록해야합니다. 
+- **createStackNavigator** 함수를 사용합니다.
+- 3가지 화면을 각각 네비게이터에 등록하고 그것들을 모아 tab navigator를 만들어줍니다.
+
+***MainTabNavigator***
+```js
+import React from 'react';
+import { createStackNavigator } from 'react-navigation-stack';
+import { createMaterialTopTabNavigator } from 'react-navigation-tabs';
+
+import MainScreen from '../screens/MainScreen';
+import PlaceScreen from '../screens/PlaceScreen';
+import ActivityProgramScreen from '../screens/ActivityProgramScreen'
+
+
+const MainStack = createStackNavigator(
+    {
+        MainScreen
+    }
+);
+
+MainStack.navigationOptions = {
+    tabBarLabel: 'Main' 
+};
+MainStack.path = '';
+
+
+const PlaceStack = createStackNavigator(
+    {
+        PlaceScreen
+    }
+);
+
+PlaceStack.navigationOptions = {
+    tabBarLabel: 'Place' 
+};
+PlaceStack.path = '';
+
+const ActProStack = createStackNavigator(
+    {
+        ActivityProgramScreen
+    }
+);
+ActProStack.navigationOptions = {
+    tabBarLabel: 'ActPro' 
+};
+ActProStack.path = '';
+
+
+//각 화면 스택을 tab 네비게이터에 등록
+const tabNavigator = createMaterialTopTabNavigator ({
+    MainStack,
+    PlaceStack,
+    ActProStack,
+});
+
+export default tabNavigator;
+```
+### 3. tab 만들기
+- 등록을 했으면 그것을 컴포넌트로 반환해야 사용할 수 있습니다. 
+그럴 때 사용하는 것이 **createAppContainer** 입니다.
+- 이를 위해 navigation 폴더에 AppNavigator.js 파일을 만들어 주세요.
+
+***AppNavigator***
+```js
+import React from 'react';
+import { createAppContainer, createSwitchNavigator } from 'react-navigation';
+import MainTabNavigator from './MainTabNavigator';
+
+
+export default createAppContainer(
+  createSwitchNavigator({
+
+    Main: MainTabNavigator,
+  })
+);
+```
+
+### 4. 실제 화면에 적용
+- 실제 화면에 나오는 것들은 App.js에 넣어줘야 합니다.
+
+***App.js***
+```js
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import AppNavigator from './navigation/AppNavigator';
+
+
+export default function App() {
+  return (
+      <AppNavigator/>
+  );
+}
+
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+
+```
+> 아예 새로운 screen으로 이동 등은 계속 추가하겠습니다ㅜㅜ
+
+
+---
+> **여기부터는 공식문서를 보고 정리한거라 참고해주세요!**
+
+## 스택 네비게이터 만들기
 ### 1. createStackNavigator 함수
  - 리액트 컴포넌트를 반환
  
