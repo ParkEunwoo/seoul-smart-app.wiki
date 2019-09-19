@@ -28,7 +28,7 @@ const tabNavigator = createMaterialTopTabNavigator ({ //이 부분을 변경!!
  - 리액트 컴포넌트를 반환
  
 ### 2. createAppContainer 함수
- - createAppContainer로 만들어진 리액트 컴포넌트를 파라미터로 받아서 이 컴포넌트를 반환
+ - createStackNavigator로 만들어진 리액트 컴포넌트를 파라미터로 받아서 이 컴포넌트를 반환
 
 
 **<예시>**
