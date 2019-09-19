@@ -15,7 +15,7 @@
 
 2. react-navigation은 tab navigation을 기본적으로 스크린 하단에 만들도록 되어있습니다. 저희는 와이어프레임처럼 탭을 상단에 만들기 위해 추가로  더 설치할 것이 있습니다.
 3. 터미널 창에서 `yarn add react-navigation-tabs` 명령어로 설치해주세요.
-4. 다음으로 터미널창에서 `yarn add react-navigation-reanimated` 명령어로 설치해주세요.
+4. 다음으로 터미널창에서 `yarn add react-native-reanimated` 명령어로 설치해주세요.
 
 ---
 
