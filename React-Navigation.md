@@ -1,13 +1,21 @@
 # 리액트 네비게이션
 ## 설치
 1. `expo init` 으로 만든 폴더로 들어간다.
-2. 터미널에서
-`expo install react-native-gesture-handler react-native-reanimated`
+
+### blank type으로 만든 경우 : 하나하나 다 설치해야합니다...
+- `yarn add react-navigation`
+- `yarn add react-native-gesture-handler`
+- `yarn add react-navigation-tabs` -> 상단에 탭을 만들기 위해서
+- `yarn add react-native-reanimated`
+- `yarn add react-navigation-stack`
+
+### tab(?) type인 경우
+1. `expo install react-native-gesture-handler react-native-reanimated`
    명령어를 통해 react-navigation을 설치합니다.
 
-3. react-navigation은 tab navigation을 기본적으로 스크린 하단에 만들도록 되어있습니다. 저희는 와이어프레임처럼 탭을 상단에 만들기 위해 추가로  더 설치할 것이 있습니다.
-4. 터미널 창에서 `yarn add react-navigation-tabs` 명령어로 설치해주세요.
-5. 다음으로 터미널창에서 `yarn add react-navigation-reanimated` 명령어로 설치해주세요.
+2. react-navigation은 tab navigation을 기본적으로 스크린 하단에 만들도록 되어있습니다. 저희는 와이어프레임처럼 탭을 상단에 만들기 위해 추가로  더 설치할 것이 있습니다.
+3. 터미널 창에서 `yarn add react-navigation-tabs` 명령어로 설치해주세요.
+4. 다음으로 터미널창에서 `yarn add react-navigation-reanimated` 명령어로 설치해주세요.
 
 ---
 
