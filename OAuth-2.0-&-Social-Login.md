@@ -1,5 +1,5 @@
 # 소셜로그인
-React native expo로 개발을 진행하면서, 소셜로그인을 구현하는데 알아야 할 개념들을 먼저 알자.
+React native expo로 개발을 진행하면서, 소셜로그인을 구현하는데 알아야 할 개념들을 먼저 알고 가자 😊
 
 ## OAuth 2.0이란?
 * API(or 서비스) 이용시 인증, 리소스(제공 서비스)에 대한 **권한부여방법** 중 하나.
@@ -40,9 +40,11 @@ OAuth 2.0 기반의 사용자 인증 기능을 통하여 네이버/카카오가 
 - 비동기 방식으로 HTTP 데이터 요청을 실행
 - 내부적으로 axios는 직접적으로 XMLHttpRequest를 다루지 않고 “AJAX 호출(자바스크립트로 서버에 데이터를 요청)”이 가능하다. 
 => 쉽게말해, axios를 통해 HTTP요청(웹서버-클라이언트 간 통신규약으로, 문서 교환을 위해 요청/응답하는 것)으로 데이터를 가져올 수 있다!
+
 ### axios 설치
 `npm install axios --save;`
 `$ yarn add axios`
+
 ### 사용 법
 1.  import
 ```
@@ -108,7 +110,7 @@ https://auth.expo.io/@your-user-name/your-app-slug
 ```
 https://auth.expo.io/@your-user-name/your-app-slug
 또는
-yourscheme://
+yourscheme:// ~~~~
 ```
 에 게시된 URL과 일치하지 않으면 ->경고페이지!
 
@@ -142,7 +144,7 @@ this.setState({ result });
 
 ---
 ## OAuth provider 를 사용하기 전 셋팅
-Expo login을 한다.
+리디렉션을 필요로 하는 AuthSession을 사용하려면 expo login을 꼭! 해주어야 한다. 
 ```
 bangsoyun-ui-MacBook-Pro:login-example pongso$ expo login
 ┌─────────────────────────────────────────────────────────────┐
@@ -187,24 +189,92 @@ https://auth.expo.io/@pongsoyun/login-example
 을 기재해 준다.
 3. `yarn start` 를 통해 expo 실행
 4. 코드
+네아로 구현을 위해, 위에 기재한 개념들을 적용한 코드이다. 
+```
+import React, { useState } from "react";
+import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import { AuthSession } from "expo";
+import axios from "axios";
 
+//
+const NV_APP_ID = "YOUR_CLIENT_ID";
+const NV_APP_SECRET = "YOUR_CLIENT_PW";
+const STATE_STRING = "YOUR_SECRET_STRING";
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center"
+  }
+});
+
+export default function App() {
+	//useState(), token/code/user
+  const [token, setToken] = useState();
+  const [code, setCode] = useState();
+  const [user, setUser] = useState();
+
+	//authsession
+  async function handlePressAsync() {
+    let redirectUrl = AuthSession.getRedirectUrl();
+    console.log(redirectUrl);
+    console.log(encodeURIComponent(redirectUrl));
+
+    const result = await AuthSession.startAsync({
+      authUrl: `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${NV_APP_ID}&redirect_uri=${encodeURIComponent(
+        redirectUrl
+      )}&state=${STATE_STRING}`
+    });
+
+    console.log("result", result);
+
+    setCode(result.code);
+
+    handleGetAccess();
+  }
+	
+	//http data request
+  async function handleGetAccess() {
+    const {
+      data: { access_token }
+    } = await axios.get(`https://nid.naver.com/oauth2.0/token?grant_type=authorization_code&client_id=${NV_APP_ID}
+    &client_secret=${NV_APP_SECRET}
+    &code=${code}&state=${STATE_STRING}`);
+
+    const config = {
+      headers: {
+        Authorization: `Bearer ${access_token}`
+      }
+    };
+
+    setToken(data.access_token);
+
+    const { data } = await axios.get(
+      "https://openapi.naver.com/v1/nid/me",
+      config
+    );
+    console.log(data);
+    setUser(data);
+  }
+
+
+//TEXT press -> handlePressAsync()
+  return (
+    <View style={styles.container}>
+      <TouchableOpacity onPress={handlePressAsync}>
+        <Text>네이버 아이디로 시작하기</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 ```
 
-```
 5. CALL BACK 응답정보
 ```
 API 요청 성공시 : http://콜백URL/redirect?code={code값}&state={state값} 
 API 요청 실패시 : http://콜백URL/redirect?state={state값}&error={에러코드값}&error_description={에러메시지}
 ```
 
-
-
-
-////////////////////////////////////////////
-[네이버 오픈 API 에러 코드 목록 | naver-openapi-guide](https://naver.github.io/naver-openapi-guide/errorcode.html#1-%EC%A3%BC%EC%9A%94-%EC%97%90%EB%9F%AC-%EB%B0%9C%EC%83%9D-%EC%9B%90%EC%9D%B8) 
-
-
-
-
-
-작성중입니다.
+ 
