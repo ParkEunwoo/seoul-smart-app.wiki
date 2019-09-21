@@ -5,6 +5,7 @@ Apollo Client
 - [Apollo Boost로 쉽게 시작하기](Apollo-Boost로-쉽게-시작하기)
 - [graphql query 작성하기](graphql-query-작성하기)
 - [데이터 화면에 띄우기](데이터-화면에-띄우기)
+- [Apollo Cache](Apollo-Cache)
 
 Apollo Client란?
 ---
@@ -153,4 +154,142 @@ export default function SignUp(){
 ```
 react hook을 이용해 state를 생성하고 input창에서 입력받은 데이터를 state에 넣고 useMutaion으로 만든 signUp 함수에 넣으면 해당 결과가 loading, error, data에 들어오게 된다.
 
-이상으로 apollo client를 react native에 hook방식으로 적용하는 법을 알아보았다.
+Apollo Cache
+---
+apollo의 가장 큰 장점은 redux를 대체해 client의 상태를 관리할 수 있다는 점이다. apollo는 cache 메모리를 이용해 한번 서버에서 받아온 데이터도 저장해두고 다시 요청을 할 때는 cache를 한번 확인한 후에 서버와 통신하기 때문에 요청을 줄일 수 있다. 로컬에서도 cache 메모리를 이용할 수 있는데 이 방법을 알아보겠다.
+
+`apolloClient.js`와 같은 곳에 `clientState.js` 파일을 만들어준다. 이 파일에서는 default, schema, resolver를 작성해 줄 것이다.
+
+apolloClient.js
+```javacript
+import ApolloClient from "apollo-boost";
+import clientState from "./clientState";
+
+const client = new ApolloClient({
+  uri: "http://seoul-smart-api.herokuapp.com",
+  clientState
+});
+
+export default client;
+```
+
+graphql 서버를 만들때처럼 동일하게 만들어주면 된다. 앱 내에서 편집하던 활동들의 상태를 관리해보도록 하겠다.
+
+
+clientState.js
+```javascript
+import { EDIT_FRAGMENT } from "./fragments";
+
+const defaults = {
+    edits: [{
+        __typename: 'Edit',
+        editing: false,
+        id: 'new',
+        name: '활동이름',
+        total: 3,
+        date: '2019-09-22',
+        startTime: '02:00',
+        endTime: '03:00',
+        placeId: '장소id',
+        room: '지대',
+        content: '내용',
+        type: 'mentoring'
+    }]
+};
+const typeDefs = [`
+      schema {
+          query: Query,
+          mutation: Mutation,
+      }
+      type Query {
+          edits: [Edit]!
+          edits(id: String!): Edit!
+      }
+      type Mutation {
+          modifyEdit(id: String!): Edit!
+      }
+      type Edit {
+          editing: Boolean!
+          id: String
+          name: String
+          total: Int
+          date: String
+          startTime: String
+          endTime: String
+          placeId: String
+          room: String
+          content: String
+          type: String
+      }
+`];
+const resolvers = {
+  Query: {
+    edits: (_, variables, { cache }) => {
+      const id = cache.config.dataIdFromObject({ __typename: "Edit" });
+      return cache.readFragment({ frament: EDIT_FRAGMENT, id });
+    }
+  },
+  Mutation: {
+      modifyEdit: (_), variables, { cache }) => {
+          const editQuery = cache.readQuery({query: GET_EDITS});
+          const {name, total, date} = variables;
+          const modifiedEdit = {
+              __typename: 'Edit',
+              name, total, date,
+              ...
+          }
+          cache.writeData({
+              data: {
+                  edits: [modifedEdit, ...edits]
+              }
+          });
+          return modifedEdit;
+      }
+      
+  }
+};
+
+export default {
+  defaults,
+  typeDefs,
+  resolvers
+};
+```
+resolver부분만 차이가 많이 나는데 기존 서버는 mongodb에서 데이터를 가져왔다면 여긴 cache에서 가져와야한다. 가져오는 방식은 cache.dataIdFromObject를 이용하는 것이다. 안에 query문을 넣어야 하는데 자주 사용되기 때문에 fragment로 만들어서 저장을 해둔다.
+
+fragment.js
+```javascript
+import gql from "graphql-tag";
+
+export default EDIT_FRAGMENT = gql`
+  fragment EditPars on Edit {
+      editing
+      id
+      name
+      total
+      date
+      startTime
+      endTime
+      placeId
+      room
+      content
+      type
+  }
+`;
+```
+이렇게 clientState가 완성되었다. 이제 원하는 컴포넌트에서 데이터를 가져올 수 있다. 해당 컴포넌트 폴더에 `queries.js`파일을 만들어준다.
+queries.js
+```javascript
+import gql from "graphql-tag";
+
+export const GET_EDIT = gql`
+  {
+    edit @client {
+      editing
+      title
+      content
+    }
+  }
+`;
+```
+쿼리문 옆에 @client를 붙여주는 것을 제외하고 기존과 같다.
