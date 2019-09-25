@@ -1,0 +1,96 @@
+React Native Styling
+===
+
+- [시작하기](#시작하기)
+- [css와 차이점](#css와-차이점)
+- [컴포넌트에 적용하기](#컴포넌트에-적용하기)
+- [Tip](#Tip)
+
+시작하기
+---
+React Native에서 css를 적용하기 위해서 StyleSheet를 import해야한다. 스타일을 적용해야하는 컴포넌트 파일 상단에 import를 해준다.
+```javascript
+import { StyleSheet } from 'react-native';
+```
+이제 style들을 한곳에 모아 객체로 관리를 해주면 된다. css와는 다른 점이 있는데 이는 객체로 데이터가 저장되기 때문인다.
+
+css와 차이점
+---
+1. 속성의 이름이 css는 `-`로 구분이 되어있는데 StyleSheet는 camelCase로 지정한다.
+2. 각 속성별 구분자가 css는 `;`으로 StyleSheet는 `,`로 구분해준다.
+```css
+.container {
+    border-radius: 20px;
+}
+```
+```javascript
+container: {
+    borderRadius: 20,
+},
+```
+3. shorthand가 적용이 안된다.
+```css
+.container {
+    border: 1px solid black; 
+}
+```
+```javascript
+container: {
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: 'black',
+}
+```
+4. 자바스크립트의 문법대로 글자는 string으로 숫자는 number형태로 작성해주어야한다.
+5. 크기의 단위를 지정해주려면 string으로 사용해야한다.
+
+컴포넌트에 적용하기
+---
+css에서 class를 지정해준 것 처럼 style을 지정해주어야한다. 모든 컴포넌트는 함수형 컴포넌트로 `return`으로 html과 비슷한 jsx를 반환하는데 그곳에서 적용해준다. 
+
+```jsx
+export default function App(){
+    return(
+        <View style={{
+            flex:1,
+            justifyContent: 'center',
+            alignItems: 'center'
+        }}>
+            <Text>안녕하세요</Text>
+        </View>
+    )
+}
+```
+해당 태그에 style 속성을 부여한다. 그 값으로 자바스크립트 문법을 사용하기 위해 `{}`로 감싸준다. 그 후 실제 값이 객체가 들어가야하기 때문에 다시 `{}`로 감싸준다.
+
+하지만 저렇게 작성할 경우 코드가 너무 길어지고 보기 불편한 단점이 있다. 그래서 style을 한곳에 모아 관리하도록 한다. 해당 함수 선언 윗부분에 작성한다.
+
+```jsx
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+});
+
+export default App(){
+    return (
+        <View style={styles.container}>
+            <Text>ㅎㅇㅎㅇ</Text>
+        </View>
+    )
+}
+```
+적용하는 곳에 알맞는 이름을 지어주었으면 한다. 자바스크립트이기 때문에 분기를 나누어서 스타일적용을 할 수도 있고 여러개의 스타일을 배열로 묶어서 적용할 수 있다.
+
+Tip
+---
+모든 함수형 컴포넌트는 하나의 태그로 감싸져있다. 이 태그의 `display` 속성의 기본값은 `flex`이다. flexbox를 이용해 크기를 잘 지정해주었으면 한다.
+
+1. 크기는 절대 수치로 지정하지 않는다.
+`width`와 `height`의 사용을 절대적으로 자제합니다. 크기를 100%로 늘리고 싶다면 `flex`(grow생략)속성과 `alignSelf`속성을 이용해봅시다.
+2. 크기가 맞게 나오는지 잘 모르겠을 때 `borderWidth: 1`을 추가해서 어느정도 크기인지 직접 확인해 봅시다.
+3. 레이아웃은 flex를 최대한 활용하고 여러 컴포넌트의 크기는 `margin`과 `padding`을 이용합니다.
+4. 이미지의 크기조절은 `resizeMode`를 이용할 수 있습니다. 값으로는 `contain` 또는 `cover`가 적용될 수 있습니다.
+5. 폰트, 메인 테마 색상, 화면사이즈는 `components/StyledText.js`, `constants/Color.js`, `constants/Layout.js`에 들어있습니다. 아직 적용안되었으나 적용해서 사용하시면 됩니다.
