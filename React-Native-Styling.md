@@ -5,6 +5,7 @@ React Native Styling
 - [css와 차이점](#css와-차이점)
 - [컴포넌트에 적용하기](#컴포넌트에-적용하기)
 - [폰트, 색상, 크기](#폰트,-색상,-크기)
+- [이미지](#이미지)
 - [Tip](#Tip)
 
 시작하기
@@ -130,6 +131,17 @@ const styles = StyleSheet.create({
         fontSize: normalize(font*2),
     }
 })
+```
+이미지
+---
+이미지를 적용하기 위해서 이미지 컴포넌트를 사용한다. `assets/images`에 있는 이미지를 require해서 사용한다.
+```jsx
+import {Image} from 'react-native';
+
+export default function App(){
+    return(
+        <Image source={require('./../assets/images/MainPage.png')} />
+)} 
 ```
 
 Tip
