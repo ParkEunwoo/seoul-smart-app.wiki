@@ -4,6 +4,7 @@ React Native Styling
 - [시작하기](#시작하기)
 - [css와 차이점](#css와-차이점)
 - [컴포넌트에 적용하기](#컴포넌트에-적용하기)
+- [폰트, 색상, 크기](#폰트,-색상,-크기)
 - [Tip](#Tip)
 
 시작하기
@@ -83,6 +84,53 @@ export default App(){
 }
 ```
 적용하는 곳에 알맞는 이름을 지어주었으면 한다. 자바스크립트이기 때문에 분기를 나누어서 스타일적용을 할 수도 있고 여러개의 스타일을 배열로 묶어서 적용할 수 있다.
+
+폰트, 색상, 크기
+---
+1. 폰트 사용법
+`components/StyledText.js`를 `import`합니다. 이 안에는 `NanumGothic`, `NanumGothicBold`, `NanumGothicExtraBold`가 들어있습니다. 이 중 사용할 폰트를 가져옵니다. 그 후엔 `Text`컴포넌트 사용하실 때와 동일하게 사용하시면 됩니다.
+```jsx
+import { NanumGothic, NanumGothicBold, NanumGothicExtraBold } from '../components/StyledText';
+
+export default function App(){
+    return (
+        <View>
+            <Text>일반 글씨</Text>
+            <NanumGothic>나눔고딕 적용 글씨</NanumGothic>
+        </View>
+)}
+```
+2. 색상 사용법
+`constants/Colors.js`에 많이 사용되는 색상들이 저장 되어 있습니다.
+    - `mainColor: '#0287cb'`
+    - `tintColor: '#bfe1f2'`
+    - `pauseColor: '#bd1138'`
+    - `ongoingColor: '#7c192f'`
+`import`해서 사용하시면 됩니다.
+```jsx
+import Colors from '../../constants/Colors';
+
+const styles = StyleSheet.create({
+    button: {
+        backgroundColor: Colors.mainColor,
+    }
+})
+```
+3. 크기 사용법
+`constants/Layout.js`에 폰의 가로길이와 세로길이가 저장 되어 있습니다. flex를 적용할 수 없어 부득이하게 width와 height를 사용해야할 경우 실제 폰의 가로길이에서 비율을 맞추어 적용해주시길 바랍니다. font는 16px을 기본값으로 잡아두었습니다.
+```jsx
+import {width, height, font} from '../../constants/Layout';
+
+const styles = StyleSheet.create({
+    button: {
+        width: width/3,
+        height: height/10
+    },
+    text: {
+        fontSize: font*2,
+    }
+})
+```
 
 Tip
 ---
