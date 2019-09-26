@@ -143,6 +143,7 @@ export default function App(){
         <Image source={require('./../assets/images/MainPage.png')} />
 )} 
 ```
+이미지의 source에는 앱 폴더안에 자체적으로 이미 갖고 있는 이미지나 웹이나 서버에 존재하는 이미지를 불러오는 방법이 존재한다. 이미 갖고 있는 이미지는 `require('위치')`를 통해 불러오고 외부의 이미지는 `{uri:'주소'}`로 불러올 수 있다. 이미지는 반드시 크기 속성을 지정해 주어야 하는데 반드시 `width`와 같은 속성이 아니어도 `flex`를 이용해서도 적용해 줄 수 있다. 
 
 Tip
 ---
