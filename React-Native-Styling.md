@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
 })
 ```
 3. 크기 사용법
-`constants/Layout.js`에 폰의 가로길이와 세로길이가 저장 되어 있습니다. flex를 적용할 수 없어 부득이하게 width와 height를 사용해야할 경우 실제 폰의 가로길이에서 비율을 맞추어 적용해주시길 바랍니다. font는 16px을 기본값으로 잡아두었습니다.
+`constants/Layout.js`에 폰의 가로길이와 세로길이가 저장 되어 있습니다. flex를 적용할 수 없어 부득이하게 width와 height를 사용해야할 경우 실제 폰의 가로길이에서 비율을 맞추어 적용해주시길 바랍니다. font는 16px을 기본값으로 잡아두었습니다. 폰트크기나 숫자가 직접 적용되는 경우엔 휴대폰 별로 normalize를 해주어야합니다.
 ```jsx
-import {width, height, font} from '../../constants/Layout';
+import {width, height, font, normalize} from '../../constants/Layout';
 
 const styles = StyleSheet.create({
     button: {
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
         height: height/10
     },
     text: {
-        fontSize: font*2,
+        fontSize: normalize(font*2),
     }
 })
 ```
